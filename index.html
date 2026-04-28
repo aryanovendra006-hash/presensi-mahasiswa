@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIM Presensi Modern</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h2><i class="fas fa-university"></i> SIMAK</h2>
+
+      <a href="#" onclick="showPage('dashboard')">Dashboard</a>
+      <a href="#" onclick="showPage('mahasiswa')">Mahasiswa</a>
+      <a href="#" onclick="showPage('rekap')">Rekap</a>
+      <a href="#" onclick="showPage('pengaturan')">Pengaturan</a>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+      <!-- DASHBOARD -->
+      <div id="dashboard" class="page">
+        <div class="header-bar">
+          <div>
+            <h2>Live Presensi Mahasiswa</h2>
+            <p>Tahun Ajaran 2025/2026</p>
+          </div>
+
+          <div class="waktu-box">
+            <p id="tanggal"></p>
+            <p id="jam"></p>
+          </div>
+        </div>
+
+        <!-- STAT -->
+        <div class="stats-grid">
+          <div class="card">
+            <h3>Total</h3>
+            <p>0</p>
+          </div>
+          <div class="card">
+            <h3>Hadir</h3>
+            <p>0</p>
+          </div>
+          <div class="card">
+            <h3>Alpha/Izin</h3>
+            <p>0</p>
+          </div>
+        </div>
+
+        <!-- GRID -->
+        <div class="grid-layout">
+          <!-- FORM -->
+          <section class="card">
+            <h3>Input Kehadiran</h3>
+
+            <form id="formAbsen">
+              <input
+                type="text"
+                id="nim"
+                placeholder="NIM (11 angka)"
+                maxlength="11"
+                required
+              />
+              <small id="errorNim" class="error"></small>
+
+              <input type="text" id="nama" placeholder="Nama" required />
+
+              <select id="jurusan">
+                <option>Sistem Informasi</option>
+                <option>Teknik Informatika</option>
+                <option>Digital Business</option>
+              </select>
+
+              <select id="status">
+                <option value="Hadir">Hadir</option>
+                <option value="Izin">Izin</option>
+                <option value="Alpha">Alpha</option>
+              </select>
+
+              <!-- ALASAN -->
+              <input
+                type="text"
+                id="alasan"
+                placeholder="Alasan izin..."
+                class="hidden"
+              />
+
+              <button type="submit" class="btn">Simpan</button>
+            </form>
+          </section>
+
+          <!-- TABEL -->
+          <section class="card">
+            <h3>Riwayat Presensi</h3>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama</th>
+                  <th>Jurusan</th>
+                  <th>Status</th>
+                  <th>Alasan</th>
+                </tr>
+              </thead>
+              <tbody id="tabelData"></tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+
+      <!-- HALAMAN LAIN -->
+      <div id="mahasiswa" class="page hidden">
+        <div class="card"><h2>Data Mahasiswa</h2></div>
+      </div>
+
+      <div id="rekap" class="page hidden">
+        <div class="card"><h2>Rekap Laporan</h2></div>
+      </div>
+
+      <div id="pengaturan" class="page hidden">
+        <div class="card"><h2>Pengaturan</h2></div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
